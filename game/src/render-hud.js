@@ -106,12 +106,12 @@ export function drawHud(ctx, state) {
   text(ctx, 'M atlas of 36 landmarks + 144 medals · 1-4 modes · R new parcel · P pause', 694, 684, 15, INK, 'left', 600);
 
   if (state.toast && state.time < state.toastUntil) {
-    panel(ctx, 372, 452, 536, 52, '#ffd60a', 14);
-    text(ctx, state.toast, 640, 479, 19, INK, 'center', 800);
+    panel(ctx, 372, 548, 536, 52, '#ffd60a', 14);
+    text(ctx, state.toast, 640, 575, 19, INK, 'center', 800);
   }
   if (state.keeperLine) {
-    panel(ctx, 300, 512, 680, 74, PAPER, 14);
-    wrapText(ctx, state.keeperLine, 322, 538, 636, 16, INK, 21);
+    panel(ctx, 300, 452, 680, 74, PAPER, 14);
+    wrapText(ctx, state.keeperLine, 322, 478, 636, 16, INK, 21);
   }
   if (state.paused) {
     panel(ctx, 440, 300, 400, 110, PAPER, 16);

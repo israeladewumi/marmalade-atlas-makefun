@@ -423,7 +423,7 @@ export function drawWorld(ctx, state) {
   if (state.player.vehicle) {
     const v = state.vehicles.find((item) => item.id === state.player.vehicle);
     drawVehicle(ctx, { ...v, x: px, y: py, face: state.player.face, scale: 1.22 }, time);
-    drawPerson(ctx, px + 4, py - 42, {
+    drawPerson(ctx, px + (v.kind === 'boat' ? -26 : 4), py - 42, {
       scale: 1.05, face: state.player.face, moving: false, scarf: true, time,
     });
   } else {

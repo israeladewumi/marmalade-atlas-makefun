@@ -98,9 +98,9 @@ export function stageShot(state, shot) {
     deepenLedger(state, 6, 1);
     state.score = 1876200;
     state.deliveries = 16;
-    ride(state, 'reed-boat', 1045, 1080);
+    ride(state, 'reed-boat', 1060, 1025);
     carryTask(state, (t) => t.to.name === 'Drowned Post Box', [4, 3], 3);
-    state.waypoint = { x: 990, y: 1010 };
+    state.waypoint = { x: 985, y: 1005 };
     state.toast = 'Lantern eels follow your ring · river speed x3';
     state.toastUntil = state.time + 30;
   } else if (shot === 'finale') {
@@ -110,7 +110,7 @@ export function stageShot(state, shot) {
     deepenLedger(state, 9, 2);
     state.score = 4812900;
     state.deliveries = 41;
-    state.player.x = 1745;
+    state.player.x = 1845;
     state.player.y = 560;
     const kite = state.vehicles.find((v) => v.id === 'kite-glider');
     kite.x = 1605;
@@ -118,7 +118,7 @@ export function stageShot(state, shot) {
     state.player.face = 1;
     state.player.moving = true;
     carryTask(state, (t) => t.to.name === 'Aurora Post Office', [4, 1, 2], 6);
-    state.waypoint = { x: 1960, y: 520 };
+    state.waypoint = { x: 2050, y: 520 };
     state.toast = '33/36 landmarks awake · the valley is nearly dawn';
     state.toastUntil = state.time + 30;
   }
