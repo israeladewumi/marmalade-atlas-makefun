@@ -67,8 +67,7 @@ export function drawHud(ctx, state) {
   panel(ctx, 16, 14, 646, 74, '#26313d', 14);
   text(ctx, 'MARMALADE ATLAS', 36, 40, 30, '#ffd60a', 'left', 800);
   text(ctx, HOOK, 36, 70, 15, '#ffffff', 'left', 800);
-  chip(ctx, 470, 26, mode.name.toUpperCase(), '#ffd60a');
-  chip(ctx, 470, 54, `MODE x${mode.multiplier}`, '#caf0f8');
+  chip(ctx, 486, 24, `${mode.name.toUpperCase()} x${mode.multiplier}`, '#ffd60a');
 
   // score and progression counters, top right of the hook plate
   panel(ctx, 676, 14, 300, 74, PAPER, 14);
@@ -84,7 +83,7 @@ export function drawHud(ctx, state) {
   text(ctx, `DAWN TASK ${task.n}/72 · ${state.taskStage === 'pickup' ? 'PICK UP' : 'DELIVER'}`, 32, 122, 17, '#ffffff', 'left', 800);
   wrapText(ctx, task.brief, 32, 160, 324, 16, INK, 21);
   text(ctx, `ROUTE ${metres} m → ${target.name}`, 32, 228, 16, '#023e8a', 'left', 800);
-  text(ctx, `CLOCK ${clockLabel(state.taskClock)} · STREAK x${maths.streak} · IN ${DISTRICTS[di].name.toUpperCase()}`, 32, 254, 14, INK, 'left', 700);
+  text(ctx, `CLOCK ${clockLabel(state.taskClock)} · STREAK x${maths.streak} · ${DISTRICTS[di].name.toUpperCase()}`, 32, 254, 13, INK, 'left', 700);
   text(ctx, state.carrying ? `CARRYING: ${state.carrying}` : 'HANDS EMPTY - FOLLOW THE RIBBON', 32, 278, 14, '#9d0208', 'left', 800);
 
   // score maths plate, bottom left: paid exactly as printed
@@ -107,8 +106,8 @@ export function drawHud(ctx, state) {
   text(ctx, 'M atlas of 36 landmarks + 144 medals · 1-4 modes · R new parcel · P pause', 694, 684, 15, INK, 'left', 600);
 
   if (state.toast && state.time < state.toastUntil) {
-    panel(ctx, 372, 318, 536, 52, '#ffd60a', 14);
-    text(ctx, state.toast, 640, 345, 19, INK, 'center', 800);
+    panel(ctx, 372, 452, 536, 52, '#ffd60a', 14);
+    text(ctx, state.toast, 640, 479, 19, INK, 'center', 800);
   }
   if (state.keeperLine) {
     panel(ctx, 300, 512, 680, 74, PAPER, 14);
@@ -134,7 +133,10 @@ export function drawAtlas(ctx, state) {
   text(ctx, 'HOW THE VALLEY PAYS', 54, 526, 18, '#9d0208', 'left', 800);
   const maths = deliveryMaths(state);
   wrapText(ctx, `Delivery = base x dawn districts lit x streak x mode + clock bonus. Right now: ${fmt(maths.base)} x ${maths.dawn} x ${maths.streak} x ${maths.mode} + ${fmt(maths.clockBonus)} = ${fmt(maths.total)}. Cross more districts with the parcel lit and the dawn factor grows.`, 54, 554, 442, 15, INK, 20);
-  text(ctx, 'FOOT · SUN CART (roads) · REED BOAT (river) · KITE GLIDER (20s flight)', 54, 660, 14, '#023e8a', 'left', 800);
+  text(ctx, '72 DAWN TASKS: 8 parcels posted in every district', 54, 606, 15, INK, 'left', 800);
+  text(ctx, 'Cross on foot, or ride: SUN CART loves roads,', 54, 632, 15, INK, 'left', 600);
+  text(ctx, 'REED BOAT loves the river, KITE GLIDER flies 20s.', 54, 654, 15, INK, 'left', 600);
+  text(ctx, 'FOOT · SUN CART · REED BOAT · KITE GLIDER', 54, 682, 14, '#023e8a', 'left', 800);
 
   // district catalog, right: every landmark named, awake ones sun-stamped
   let y = 104;
@@ -159,7 +161,7 @@ export function drawAtlas(ctx, state) {
   MODES.forEach((m, i) => {
     text(ctx, `${m.key} ${m.name} x${m.multiplier} · ring ${m.ring}`, 556 + (i % 2) * 360, 618 + Math.floor(i / 2) * 24, 14, '#ffffff', 'left', 700);
   });
-  text(ctx, `144 MEDALS = 16 FEATS x 9 DISTRICTS: ${FEATS.slice(0, 6).map((f) => f[0]).join(' · ')} …`, 556, 676, 13.5, '#caf0f8', 'left', 700);
-  text(ctx, 'Press M to return to the valley', 1040, 528, 15, INK, 'center', 800);
+  text(ctx, `144 MEDALS = 16 FEATS x 9 DISTRICTS: ${FEATS.slice(0, 4).map((f) => f[0]).join(' · ')} …`, 556, 676, 13.5, '#caf0f8', 'left', 700);
+  text(ctx, 'Press M to return to the valley', 900, 556, 15, INK, 'center', 800);
   void MEDALS;
 }

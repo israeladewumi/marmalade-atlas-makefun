@@ -5,14 +5,17 @@ import { LANDMARKS } from './districts.js';
 import { TASKS } from './tasks.js';
 import { startTaskClock } from './state.js';
 
-function wake(state, count, skipDistricts = []) {
+// Wake landmarks district by district in the order Wren plausibly
+// crossed them, so the district in frame is awake in its own shot.
+function wake(state, count, districtOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8]) {
   let done = 0;
-  for (const lm of LANDMARKS) {
-    if (done >= count) break;
-    if (skipDistricts.includes(lm.district)) continue;
-    state.awakened.add(lm.id);
-    state.stamps.add(lm.id);
-    done++;
+  for (const di of districtOrder) {
+    for (const lm of LANDMARKS.filter((item) => item.district === di)) {
+      if (done >= count) break;
+      state.awakened.add(lm.id);
+      state.stamps.add(lm.id);
+      done++;
+    }
   }
   syncWakeLedger(state);
 }
@@ -69,7 +72,7 @@ export function stageShot(state, shot) {
   if (shot === 'cover') {
     // Mid-crossing in Marigold Market, riding the sun cart east with a
     // parcel for the Great Kiln; arch and depot awake in the ring.
-    wake(state, 14);
+    wake(state, 14, [4, 3, 0, 5, 1, 2, 6, 7, 8]);
     deepenLedger(state, 5, 1);
     state.score = 1284500;
     state.deliveries = 11;
@@ -80,7 +83,7 @@ export function stageShot(state, shot) {
     state.toastUntil = state.time + 30;
   } else if (shot === 'atlas') {
     wake(state, 27);
-    deepenLedger(state, 8, 2);
+    deepenLedger(state, 7, 2);
     state.score = 2940750;
     state.deliveries = 23;
     state.screen = 'atlas';
@@ -91,13 +94,13 @@ export function stageShot(state, shot) {
   } else if (shot === 'fen') {
     // A different biome and a different vehicle: the reed boat on the
     // glowing river in Indigo Fen, delivering to the Drowned Post Box.
-    wake(state, 19);
+    wake(state, 19, [3, 4, 0, 6, 1, 2, 5, 7, 8]);
     deepenLedger(state, 6, 1);
     state.score = 1876200;
     state.deliveries = 16;
-    ride(state, 'reed-boat', 1045, 1235);
+    ride(state, 'reed-boat', 1045, 1080);
     carryTask(state, (t) => t.to.name === 'Drowned Post Box', [4, 3], 3);
-    state.waypoint = { x: 965, y: 1085 };
+    state.waypoint = { x: 990, y: 1010 };
     state.toast = 'Lantern eels follow your ring · river speed x3';
     state.toastUntil = state.time + 30;
   } else if (shot === 'finale') {
@@ -108,7 +111,10 @@ export function stageShot(state, shot) {
     state.score = 4812900;
     state.deliveries = 41;
     state.player.x = 1745;
-    state.player.y = 445;
+    state.player.y = 560;
+    const kite = state.vehicles.find((v) => v.id === 'kite-glider');
+    kite.x = 1605;
+    kite.y = 535;
     state.player.face = 1;
     state.player.moving = true;
     carryTask(state, (t) => t.to.name === 'Aurora Post Office', [4, 1, 2], 6);

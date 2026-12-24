@@ -91,7 +91,7 @@ export function drawPerson(ctx, x, y, opts = {}) {
 export function drawVehicle(ctx, v, time) {
   ctx.save();
   ctx.translate(v.x, v.y);
-  ctx.scale(v.face || 1, 1);
+  ctx.scale((v.face || 1) * (v.scale || 1), v.scale || 1);
   ctx.fillStyle = 'rgba(38,49,61,0.25)';
   ctx.beginPath();
   ctx.ellipse(0, 24, 46, 9, 0, 0, Math.PI * 2);
